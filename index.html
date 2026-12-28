@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estande de livros: usados à venda</title>
+<meta name="description" content="Livros usados de cerveja, cozinha, literatura, música, fotografia e negócios. Escolhe e reserva pelo WhatsApp.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Estande de livros: usados à venda">
+<meta property="og:description" content="Um exemplar de cada. Escolhe e reserva pelo WhatsApp.">
+<meta property="og:url" content="https://everton-porto.github.io/estande-de-livros/">
+<meta property="og:image" content="https://everton-porto.github.io/estande-de-livros/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M7 6h5v20H7zM14 9h4v17h-4z' fill='%23fff'/%3E%3Cpath d='M20 10l4-1 3 16-4 1z' fill='%23999'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/dm-mono-latin-500-normal.woff2" crossorigin>
+<style>
+@font-face{font-family:"DM Mono";src:url(fonts/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(fonts/dm-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:light;
+  --preto:#000;--branco:#fff;--linha:#d2d2d2;--cinza:#5c5c5c;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(16px,4.4vw,40px);--max:1160px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 14px/1.55 var(--mono);color:var(--preto);background:var(--branco);-webkit-font-smoothing:antialiased}
+body.tem{padding-bottom:96px}
+img{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--preto);outline-offset:3px}
+.topo :focus-visible,.como :focus-visible{outline-color:var(--branco)}
+.in{max-width:var(--max);margin:0 auto;padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* topo */
+.topo{background:var(--preto);color:var(--branco)}
+.topo .in{padding-top:calc(36px + env(safe-area-inset-top));padding-bottom:36px}
+h1,h2,h3{text-transform:uppercase}
+h1{font:500 clamp(50px,18.4vw,112px)/1.1 var(--mono);letter-spacing:-.05em}
+.topo p{max-width:34ch;margin-top:20px;font-size:15px}
+
+/* seções */
+.nav{position:sticky;top:0;z-index:5;background:var(--branco);border-bottom:1.5px solid var(--preto)}
+.nav .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+.nav .in::-webkit-scrollbar{display:none}
+.nav a{flex:1 0 auto;text-align:center;white-space:nowrap;text-decoration:none;color:var(--preto);font-weight:500;font-size:13px;padding:11px 13px;border:1.5px solid var(--preto)}
+.nav a.on{background:var(--preto);border-color:var(--preto);color:var(--branco)}
+section{padding-top:44px}
+h2{font:500 clamp(22px,7.6vw,44px)/1.05 var(--mono);letter-spacing:-.03em}
+.lista{list-style:none;margin-top:10px}
+
+/* livro */
+.livro{display:grid;grid-template-columns:minmax(0,41%) minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1.5px solid var(--linha);align-items:start}
+.foto{position:relative;display:block;width:100%;cursor:zoom-in}
+.foto img{width:100%;height:auto;background:#e6e6e6}
+.txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+h3{font:500 16px/1.25 var(--mono);text-wrap:balance;overflow-wrap:break-word}
+.autor{font-size:12.5px;line-height:1.4;color:var(--cinza);margin-top:5px}
+.desc{font-size:13px;line-height:1.5;margin-top:10px}
+.est{font-size:12.5px;line-height:1.45;margin-top:10px;color:var(--cinza)}
+.est b{font-weight:500;color:var(--preto);display:block}
+.preco{font-weight:500;font-size:23px;line-height:1;margin-top:14px;font-variant-numeric:tabular-nums}
+.preco small{font-size:.62em;font-weight:500;margin-right:4px}
+.quero{margin-top:12px;min-height:46px;width:100%;max-width:220px;padding:10px 14px;font-weight:500;background:var(--branco);color:var(--preto);border:1.5px solid var(--preto);transition:background .15s,color .15s}
+.quero[aria-pressed=true]{background:var(--preto);color:var(--branco)}
+.quero:disabled{background:none;border-color:var(--linha);color:var(--cinza);cursor:default}
+.fora .foto img{filter:grayscale(1);opacity:.5}
+.fora h3,.fora .preco,.fora .desc{color:var(--cinza)}
+.selo{position:absolute;left:0;bottom:14px;background:var(--preto);color:var(--branco);font-weight:500;font-size:13px;padding:6px 12px}
+
+/* como funciona */
+.como{margin-top:56px;background:var(--preto);color:var(--branco);padding:44px 0 calc(48px + env(safe-area-inset-bottom))}
+.como h2{color:var(--branco)}
+.como ol{margin:22px 0 0 1.4em;display:grid;gap:12px;max-width:56ch}
+.como p{margin-top:24px;max-width:56ch}
+.como a{color:inherit;text-underline-offset:3px}
+
+/* barra */
+.barra{position:fixed;z-index:8;left:0;right:0;bottom:0;padding:0 12px calc(12px + env(safe-area-inset-bottom));transform:translateY(130%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+.barra.on{transform:none;visibility:visible}
+.barra button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;max-width:560px;margin:0 auto;min-height:62px;padding:10px 20px;background:var(--preto);color:var(--branco);border:1.5px solid var(--branco);font-weight:500;font-size:16px;box-shadow:0 6px 22px rgba(0,0,0,.3);text-align:left}
+.barra span{white-space:nowrap}
+
+/* folha */
+dialog{border:0;color:inherit;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(0,0,0,.66)}
+#folha{position:fixed;inset:auto 0 0;width:100%;max-width:560px;margin:0 auto;max-height:94dvh;overflow:auto;overscroll-behavior:contain;background:var(--branco);padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cab h2{font-size:26px}
+.x{width:46px;height:46px;font-size:26px;line-height:1;margin-right:-10px;flex:none}
+.sel{list-style:none;margin-top:10px}
+.sel li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;border-bottom:1.5px solid var(--linha);padding:4px 0}
+.sel button{min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px;font-size:12.5px;color:var(--cinza)}
+.tot{display:flex;justify-content:space-between;font-weight:500;font-size:18px;padding:14px 0 4px}
+.campo{margin-top:16px;border:0}
+.campo label,.campo legend{display:block;font-weight:500;margin-bottom:6px}
+.campo input[type=text],.campo textarea{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--preto);border-radius:0;background:#fff;resize:vertical}
+.op{display:grid;gap:8px}
+.campo .op label{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1.5px solid var(--linha);background:#fff;margin:0;font-weight:400;cursor:pointer}
+.op label:has(:checked){border-color:var(--preto);box-shadow:inset 0 0 0 1px var(--preto)}
+.op input{accent-color:var(--preto);width:18px;height:18px;flex:none}
+.erro{border:1.5px solid var(--preto);padding:10px 12px;font-weight:500;margin-top:14px}
+.erro:empty{display:none}
+.envia{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:14px;padding:10px;background:var(--preto);color:var(--branco);font-weight:500;font-size:16px;text-decoration:none;text-align:center}
+.envia:disabled{opacity:.6;cursor:progress}
+.nota{font-size:12.5px;color:var(--cinza);margin-top:10px}
+#feito p{margin-top:12px}
+[hidden]{display:none!important}
+#zoom{position:fixed;inset:0;margin:auto;background:none;padding:0;width:fit-content;height:fit-content}
+#zoom img{max-width:94vw;max-height:88dvh;width:auto;height:auto}
+#zoom .x{position:absolute;top:0;right:0;margin:0;background:var(--branco)}
+
+@media (min-width:760px){
+  .topo .in{padding-top:64px;padding-bottom:64px}
+  h1{font-size:min(7.6vw,92px);white-space:nowrap}h1 br{display:none}.topo p{max-width:none}
+  .nav a{font-size:14px}
+  section{padding-top:64px}
+  .lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;margin-top:18px}
+  .livro{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:22px;padding:28px 0}
+  #folha{inset:0;margin:auto;height:fit-content;max-height:90dvh;padding:28px 32px}
+}
+@media (min-width:1000px){h3{font-size:18px}.livro{grid-template-columns:220px minmax(0,1fr);gap:26px}.desc{font-size:14px}.autor,.est{font-size:13px}}
+@media (hover:hover){.quero:not(:disabled):not([aria-pressed=true]):hover{background:#e9e9e9}.envia:hover{background:#333}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="in">
+  <div class="t"><h1>Livros <br>usados <br>à venda</h1>
+  <p><span id="conta"></span>Escolhe o teu e reserva pelo WhatsApp.</p></div>
+</div></header>
+<nav class="nav" aria-label="Assuntos"><div class="in" id="nav"></div></nav>
+<main class="in" id="main"><noscript><p style="padding:40px 0">Para ver os livros, ativa o JavaScript. Ou chama no <a href="https://wa.me/5551999442176">WhatsApp</a>.</p></noscript></main>
+<footer class="como"><div class="in"><h2>Como funciona</h2>
+<ol><li>Toca em “Quero este” em um ou mais livros.</li><li>Abre a reserva, diz teu nome e como quer receber.</li><li>A lista sai pronta no WhatsApp. Pagamento e entrega a gente combina por lá.</li></ol>
+<p>Só existe um exemplar de cada. O estado foi avaliado pela capa. Quer mais fotos? <a id="wa" href="#">Pede no WhatsApp</a>.</p></div></footer>
+
+<div class="barra" id="barra"><button type="button"><span id="resumo" aria-live="polite"></span><span>Reservar</span></button></div>
+
+<dialog id="folha" aria-labelledby="ft">
+  <div class="cab"><h2 id="ft">Tua reserva</h2><button class="x" type="button" data-fecha aria-label="Fechar">×</button></div>
+  <form id="form" novalidate>
+    <ul class="sel" id="sel"></ul><div class="tot"><span>Total</span><span id="tot"></span></div>
+    <div class="campo"><label for="nome">Teu nome</label><input type="text" id="nome" autocomplete="name" maxlength="80"></div>
+    <fieldset class="campo"><legend>Como quer receber</legend><div class="op" id="op"></div></fieldset>
+    <div class="campo" id="cc" hidden><label for="cidade">Cidade e estado</label><input type="text" id="cidade" autocomplete="address-level2" maxlength="80"></div>
+    <div class="campo"><label for="obs">Observação (opcional)</label><textarea id="obs" rows="2" maxlength="300"></textarea></div>
+    <p class="erro" id="erro" role="alert"></p>
+    <button class="envia" id="envia" type="submit">Enviar no WhatsApp</button>
+    <p class="nota" id="nota"></p>
+  </form>
+  <div id="feito" hidden><p id="fmsg"></p><a class="envia" id="abre" href="#">Abrir o WhatsApp</a></div>
+</dialog>
+<dialog id="zoom" aria-label="Foto ampliada"><img alt=""><button class="x" type="button" data-fecha aria-label="Fechar">×</button></dialog>
+
+<script src="livros.js"></script>
+<script>
+(function(){
+  var C=window.ESTANTE, API=(C.reservas||'').trim(), $=function(s){return document.querySelector(s)};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var rs=function(n){return 'R$ '+n}, L={}, status={}, cart=[], ultimo=null;
+  var ler=function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+  var gravar=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  C.secoes.forEach(function(s){s.livros.forEach(function(b){L[b.id]=b;if(b.status)status[b.id]=b.status})});
+  var fixo=Object.assign({},status);
+  cart=(ler('estante')||[]).filter(function(id){return L[id]&&!status[id]});
+
+  $('#nav').innerHTML=C.secoes.map(function(s){return '<a href="#'+s.id+'">'+esc(s.nome)+'</a>'}).join('');
+  $('#main').innerHTML=C.secoes.map(function(s,i){return '<section id="'+s.id+'"><h2>'+esc(s.nome)+'</h2><ul class="lista">'+s.livros.map(function(b,j){
+    var f='img/'+b.id;
+    return '<li class="livro" data-id="'+b.id+'"><button class="foto" type="button" aria-label="Ampliar foto de '+esc(b.titulo)+'"><img src="'+f+'-480.webp" srcset="'+f+'-480.webp 480w, '+f+'-1000.webp 1000w" sizes="(min-width:1000px) 220px, (min-width:760px) 19vw, 38vw" alt="Capa de '+esc(b.titulo)+'"'+(i+j>1?' loading="lazy"':'')+'></button>'+
+    '<div class="txt"><h3>'+esc(b.titulo)+'</h3><p class="autor">'+esc(b.autor)+'</p><p class="desc">'+esc(b.descricao)+'</p><p class="est"><b>'+esc(b.estado)+'</b>'+esc(b.detalhe||'')+'</p><p class="preco"><small>R$</small>'+b.preco+'</p><button class="quero" type="button"></button></div></li>'}).join('')+'</ul></section>'}).join('');
+  $('#op').innerHTML=C.entregas.map(function(e){return '<label><input type="radio" name="ent" value="'+e.id+'"><span>'+esc(e.nome)+(e.nota?' ('+esc(e.nota)+')':'')+'</span></label>'}).join('');
+  $('#wa').href='https://wa.me/'+C.whatsapp;
+  $('#nota').textContent=API?'O livro fica reservado no teu nome assim que tu envias.':'A reserva vale depois da confirmação no WhatsApp.';
+
+  var soma=function(){return cart.reduce(function(t,id){return t+L[id].preco},0)};
+  var qtd=function(n){return n+(n===1?' livro':' livros')};
+  function pintar(){
+    var livres=0;
+    document.querySelectorAll('.livro').forEach(function(li){
+      var id=li.dataset.id, st=status[id], b=li.querySelector('.quero'), on=cart.indexOf(id)>=0, selo=li.querySelector('.selo');
+      if(!st)livres++;
+      li.classList.toggle('fora',!!st); b.disabled=!!st;
+      b.textContent=st==='vendido'?'Vendido':st?'Reservado':on?'Escolhido ✓':'Quero este';
+      b.setAttribute('aria-label',b.textContent+': '+L[id].titulo);
+      if(st)b.removeAttribute('aria-pressed');else b.setAttribute('aria-pressed',on);
+      if(st&&!selo){selo=document.createElement('span');selo.className='selo';li.querySelector('.foto').appendChild(selo)}
+      if(selo){if(st)selo.textContent=b.textContent;else selo.remove()}
+    });
+    $('#conta').textContent=livres?(livres===1?'Resta 1 título. ':livres+' títulos, um exemplar de cada. '):'';
+    $('#resumo').textContent=cart.length?qtd(cart.length)+' · '+rs(soma()):'';
+    $('#barra').classList.toggle('on',cart.length>0); document.body.classList.toggle('tem',cart.length>0);
+    $('#sel').innerHTML=cart.map(function(id){return '<li><span>'+esc(L[id].titulo)+'</span><span>'+rs(L[id].preco)+'</span><button type="button" data-tira="'+id+'" aria-label="Tirar '+esc(L[id].titulo)+'">tirar</button></li>'}).join('');
+    $('#tot').textContent=rs(soma()); gravar('estante',cart);
+  }
+  function aplicar(m){status=Object.assign({},m||{},fixo);cart=cart.filter(function(id){return !status[id]});pintar()}
+  function atualizar(){if(!API)return;fetch(API+'?acao=status&t='+Date.now()).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)aplicar(j.status)}).catch(function(){})}
+
+  var folha=$('#folha'), zoom=$('#zoom');
+  document.addEventListener('click',function(e){
+    var t=e.target, q=t.closest('.quero'), f=t.closest('.foto'), x=t.closest('[data-tira]');
+    if(q){var id=q.closest('.livro').dataset.id,i=cart.indexOf(id);if(i<0)cart.push(id);else cart.splice(i,1);pintar()}
+    else if(f){var b=L[f.closest('.livro').dataset.id],im=zoom.querySelector('img');im.src='img/'+b.id+'-1000.webp';im.alt='Capa de '+b.titulo;zoom.showModal()}
+    else if(x){cart=cart.filter(function(k){return k!==x.dataset.tira});pintar();if(!cart.length)folha.close()}
+    else if(t.closest('[data-fecha]')||t===folha||t===zoom)t.closest('dialog').close();
+  });
+  $('#barra button').addEventListener('click',function(){$('#form').hidden=false;$('#feito').hidden=true;$('#erro').textContent='';folha.showModal();atualizar()});
+  var ent=function(){var r=document.querySelector('[name=ent]:checked');return r&&C.entregas.filter(function(e){return e.id===r.value})[0]};
+  $('#op').addEventListener('change',function(){$('#cc').hidden=!ent().cidade});
+  $('#nome').value=ler('estante-nome')||'';
+
+  function mensagem(d,cod){
+    return 'Oi! Quero reservar '+(d.itens.length===1?'este livro':'estes livros')+(cod?' (reserva *#'+cod+'*)':'')+':\n\n'+
+      d.itens.map(function(i){return '• '+i.titulo+' · '+rs(i.preco)}).join('\n')+'\n\nTotal: '+rs(d.total)+'\nNome: '+d.nome+'\nEntrega: '+d.entrega+(d.obs?'\nObs: '+d.obs:'');
+  }
+  function concluir(d,cod){
+    var u='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(mensagem(d,cod));
+    if(cod)d.itens.forEach(function(i){status[i.id]='reservado'});
+    cart=[];pintar();
+    $('#fmsg').textContent=cod?'Reservado no teu nome. Falta só enviar a mensagem no WhatsApp.':'Falta só enviar a mensagem no WhatsApp. A reserva é confirmada por lá.';
+    $('#abre').href=u;$('#form').hidden=true;$('#feito').hidden=false;
+    if(window.top===window.self)window.location.href=u; /* dentro de uma prévia o navegador bloqueia; fica o botão */
+  }
+  var indo=false;
+  $('#form').addEventListener('submit',function(e){
+    e.preventDefault(); if(indo)return;
+    var er=$('#erro'), nome=$('#nome').value.trim(), en=ent(), cid=$('#cidade').value.trim();
+    var falta=!cart.length?'Escolhe pelo menos um livro.':!nome?'Falta o teu nome.':!en?'Escolhe como quer receber.':en.cidade&&!cid?'Falta a cidade, para calcular o frete.':'';
+    er.textContent=falta; if(falta){if(!nome)$('#nome').focus();return}
+    gravar('estante-nome',nome);
+    var d={nome:nome,entrega:en.nome+(en.cidade?', '+cid:''),obs:$('#obs').value.trim(),total:soma(),itens:cart.map(function(id){return{id:id,titulo:L[id].titulo,preco:L[id].preco}})};
+    if(!API){concluir(d);return}
+    indo=true;var bt=$('#envia');bt.disabled=true;bt.textContent='Reservando…';
+    var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},12000);
+    var fim=function(){clearTimeout(tm);indo=false;bt.disabled=false;bt.textContent='Enviar no WhatsApp'};
+    fetch(API+'?acao=reservar&dados='+encodeURIComponent(JSON.stringify(d)),{signal:ac.signal}).then(function(r){return r.json()}).then(function(j){
+      fim();
+      if(j&&j.ok&&j.codigo)return concluir(d,j.codigo);
+      if(j&&j.indisponiveis){
+        var n=j.indisponiveis.filter(function(id){return L[id]}).map(function(id){return L[id].titulo});
+        aplicar(j.status);er.textContent='Alguém reservou antes: '+n.join(', ')+'. '+(cart.length?'Tirei da lista. Confere e envia de novo.':'Escolhe outro livro.');return}
+      concluir(d);
+    }).catch(function(){fim();concluir(d)});
+  });
+
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    document.querySelectorAll('#nav a').forEach(function(a){var on=a.hash==='#'+e.target.id;a.classList.toggle('on',on);if(on){var n=$('#nav');n.scrollTo({left:a.offsetLeft-n.offsetLeft-20,behavior:'smooth'})}})})},{rootMargin:'-25% 0px -70% 0px'});
+    document.querySelectorAll('section').forEach(function(s){io.observe(s)})}
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)atualizar()});
+  pintar();atualizar();
+})();
+</script>
+</body>
+</html>
