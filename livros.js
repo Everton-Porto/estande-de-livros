@@ -5,6 +5,9 @@
    Preço: troca o número em "preco".
    Tirar um livro do ar: apaga o bloco { ... } dele.
    Marcar na mão: status: "reservado" ou status: "vendido".
+   Preço ainda não definido: preco: null (aparece "A combinar").
+   Mais de uma foto: fotos: 3, com img/ID-2-1000.webp e img/ID-3-1000.webp.
+   Sem foto ainda: fotos: 0.
    Livro novo: copia um bloco, troca o "id" (único, sem espaço
    nem acento) e põe as fotos em img/ID-480.webp e img/ID-1000.webp.
    ========================================================= */
@@ -108,6 +111,23 @@ window.ESTANTE = {
       { id: "mantenha-o-seu-cerebro-vivo", titulo: "Mantenha o seu cérebro vivo", autor: "Lawrence C. Katz e Manning Rubin", preco: 10,
         descricao: "83 exercícios para a memória e a agilidade mental. Editora Sextante.",
         estado: "Como novo", detalhe: "Capa sem marcas visíveis." }
+    ]},
+    { id: "revistas", nome: "Revistas e quadrinhos", lotes: true, livros: [
+      { id: "computer-arts-colecao", titulo: "Computer Arts Brasil: coleção com 77 revistas", autor: "Editora Europa, 2007 a 2013", preco: 450, fotos: 3,
+        descricao: "Da edição 2 à 75, mais 3 edições especiais. Design, ilustração, tipografia e 3D. Vendida só completa.",
+        estado: "Bom", detalhe: "Algumas têm etiquetas de papel marcando as páginas." },
+      { id: "showbizz-colecao", titulo: "Showbizz: lote com 15 revistas", autor: "Edições de 1995, 96, 97, 99 e 2000", preco: 180, fotos: 1,
+        descricao: "Green Day, Kiss, Raimundos, Max Cavalera, Chili Peppers e Renato Russo nas capas. Vendido só completo.",
+        estado: "Bom", detalhe: "Marcas de uso nas capas, mais visíveis na do Renato Russo." },
+      { id: "guitar-player-colecao", titulo: "Guitar Player: lote com 13 revistas", autor: "Edições de 1996, 98, 99, 2003, 2005 e 2006", preco: 90, fotos: 1,
+        descricao: "Edição brasileira, com transcrições, lições de técnica e testes de equipamento. Vendido só completo.",
+        estado: "Bom", detalhe: "Marcas de manuseio nas capas." },
+      { id: "pato-donald-1984", titulo: "Pato Donald: edição especial de aniversário + fac-símile do nº 1", autor: "Editora Abril, 1984", preco: 80, fotos: 4,
+        descricao: "O especial de 148 páginas com o suplemento que veio junto: a reprodução de O Pato Donald nº 1, de julho de 1950.",
+        estado: "Bom", detalhe: "Papel amarelado nas bordas. O nº 1 é fac-símile de 1984, não o original de 1950." },
+      { id: "national-geographic-colecao", titulo: "National Geographic: coleção de revistas", autor: "Quantidade e edições a confirmar", preco: null, fotos: 0,
+        descricao: "Coleção vendida completa. Chama no WhatsApp para saber as edições e o valor.",
+        estado: "A confirmar", detalhe: "Fotos em breve." }
     ]}
   ]
 };

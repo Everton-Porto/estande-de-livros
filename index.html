@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Estande de livros: usados à venda</title>
-<meta name="description" content="Livros usados de cerveja, cozinha, literatura, música, fotografia e negócios. Escolhe e reserva pelo WhatsApp.">
+<meta name="description" content="Livros, revistas e quadrinhos usados: cerveja, cozinha, literatura, música, fotografia e design. Escolhe e reserva pelo WhatsApp.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -69,6 +69,12 @@ h3{font:500 16px/1.25 var(--mono);text-wrap:balance;overflow-wrap:break-word}
 .fora h3,.fora .preco,.fora .desc{color:var(--cinza)}
 .selo{position:absolute;left:0;bottom:14px;background:var(--preto);color:var(--branco);font-weight:500;font-size:13px;padding:6px 12px}
 
+/* coleções: foto larga em cima */
+.lotes .livro{display:block}
+.lotes .txt{margin-top:16px}
+.nf{position:absolute;right:0;bottom:0;background:var(--preto);color:var(--branco);font-size:12.5px;padding:5px 10px}
+.sem{display:grid;place-items:center;aspect-ratio:8/5;background:#e6e6e6;color:var(--cinza);font-weight:500;cursor:default}
+
 /* como funciona */
 .como{margin-top:56px;background:var(--preto);color:var(--branco);padding:44px 0 calc(48px + env(safe-area-inset-bottom))}
 .como h2{color:var(--branco)}
@@ -108,7 +114,8 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
 #feito p{margin-top:12px}
 [hidden]{display:none!important}
 #zoom{position:fixed;inset:0;margin:auto;background:none;padding:0;width:fit-content;height:fit-content}
-#zoom img{max-width:94vw;max-height:88dvh;width:auto;height:auto}
+#zoom img{max-width:94vw;max-height:82dvh;width:auto;height:auto}
+#prox{display:block;width:100%;min-height:48px;background:var(--preto);color:var(--branco);font-weight:500}
 #zoom .x{position:absolute;top:0;right:0;margin:0;background:var(--branco)}
 
 @media (min-width:760px){
@@ -133,8 +140,8 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
 <nav class="nav" aria-label="Assuntos"><div class="in" id="nav"></div></nav>
 <main class="in" id="main"><noscript><p style="padding:40px 0">Para ver os livros, ativa o JavaScript. Ou chama no <a href="https://wa.me/5551999442176">WhatsApp</a>.</p></noscript></main>
 <footer class="como"><div class="in"><h2>Como funciona</h2>
-<ol><li>Toca em “Quero este” em um ou mais livros.</li><li>Abre a reserva, diz teu nome e como quer receber.</li><li>A lista sai pronta no WhatsApp. Pagamento e entrega a gente combina por lá.</li></ol>
-<p>Só existe um exemplar de cada. O estado foi avaliado pela capa. Quer mais fotos? <a id="wa" href="#">Pede no WhatsApp</a>.</p></div></footer>
+<ol><li>Toca em “Quero este” em um ou mais itens.</li><li>Abre a reserva, diz teu nome e como quer receber.</li><li>A lista sai pronta no WhatsApp. Pagamento e entrega a gente combina por lá.</li></ol>
+<p>Só existe um exemplar de cada. O estado foi avaliado pela foto. Quer mais fotos? <a id="wa" href="#">Pede no WhatsApp</a>.</p></div></footer>
 
 <div class="barra" id="barra"><button type="button"><span id="resumo" aria-live="polite"></span><span>Reservar</span></button></div>
 
@@ -152,14 +159,14 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
   </form>
   <div id="feito" hidden><p id="fmsg"></p><a class="envia" id="abre" href="#">Abrir o WhatsApp</a></div>
 </dialog>
-<dialog id="zoom" aria-label="Foto ampliada"><img alt=""><button class="x" type="button" data-fecha aria-label="Fechar">×</button></dialog>
+<dialog id="zoom" aria-label="Foto ampliada"><img alt=""><button class="x" type="button" data-fecha aria-label="Fechar">×</button><button id="prox" type="button" hidden></button></dialog>
 
 <script src="livros.js"></script>
 <script>
 (function(){
   var C=window.ESTANTE, API=(C.reservas||'').trim(), $=function(s){return document.querySelector(s)};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-  var rs=function(n){return 'R$ '+n}, L={}, status={}, cart=[], ultimo=null;
+  var rs=function(n){return n==null?'A combinar':'R$ '+n}, L={}, status={}, cart=[], ultimo=null;
   var ler=function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
   var gravar=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
   C.secoes.forEach(function(s){s.livros.forEach(function(b){L[b.id]=b;if(b.status)status[b.id]=b.status})});
@@ -167,16 +174,17 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
   cart=(ler('estante')||[]).filter(function(id){return L[id]&&!status[id]});
 
   $('#nav').innerHTML=C.secoes.map(function(s){return '<a href="#'+s.id+'">'+esc(s.nome)+'</a>'}).join('');
-  $('#main').innerHTML=C.secoes.map(function(s,i){return '<section id="'+s.id+'"><h2>'+esc(s.nome)+'</h2><ul class="lista">'+s.livros.map(function(b,j){
+  $('#main').innerHTML=C.secoes.map(function(s,i){return '<section id="'+s.id+'"><h2>'+esc(s.nome)+'</h2><ul class="lista'+(s.lotes?' lotes':'')+'">'+s.livros.map(function(b,j){
     var f='img/'+b.id;
-    return '<li class="livro" data-id="'+b.id+'"><button class="foto" type="button" aria-label="Ampliar foto de '+esc(b.titulo)+'"><img src="'+f+'-480.webp" srcset="'+f+'-480.webp 480w, '+f+'-1000.webp 1000w" sizes="(min-width:1000px) 220px, (min-width:760px) 19vw, 38vw" alt="Capa de '+esc(b.titulo)+'"'+(i+j>1?' loading="lazy"':'')+'></button>'+
-    '<div class="txt"><h3>'+esc(b.titulo)+'</h3><p class="autor">'+esc(b.autor)+'</p><p class="desc">'+esc(b.descricao)+'</p><p class="est"><b>'+esc(b.estado)+'</b>'+esc(b.detalhe||'')+'</p><p class="preco"><small>R$</small>'+b.preco+'</p><button class="quero" type="button"></button></div></li>'}).join('')+'</ul></section>'}).join('');
+    return '<li class="livro" data-id="'+b.id+'">'+(b.fotos===0?'<div class="foto sem">Foto indisponível</div>':'<button class="foto" type="button" aria-label="Ampliar foto de '+esc(b.titulo)+'"><img src="'+f+'-480.webp" srcset="'+f+'-480.webp '+(s.lotes?640:480)+'w, '+f+'-1000.webp 1000w" sizes="'+(s.lotes?'(min-width:1160px) 516px, (min-width:760px) 44vw, 92vw':'(min-width:1000px) 220px, (min-width:760px) 19vw, 38vw')+'" alt="'+(s.lotes?'Foto':'Capa')+' de '+esc(b.titulo)+'"'+(i+j>1?' loading="lazy"':'')+'>'+(b.fotos>1?'<span class="nf">'+b.fotos+' fotos</span>':'')+'</button>')+
+    '<div class="txt"><h3>'+esc(b.titulo)+'</h3><p class="autor">'+esc(b.autor)+'</p><p class="desc">'+esc(b.descricao)+'</p><p class="est"><b>'+esc(b.estado)+'</b>'+esc(b.detalhe||'')+'</p><p class="preco">'+(b.preco==null?'A combinar':'<small>R$</small>'+b.preco)+'</p><button class="quero" type="button"></button></div></li>'}).join('')+'</ul></section>'}).join('');
   $('#op').innerHTML=C.entregas.map(function(e){return '<label><input type="radio" name="ent" value="'+e.id+'"><span>'+esc(e.nome)+(e.nota?' ('+esc(e.nota)+')':'')+'</span></label>'}).join('');
   $('#wa').href='https://wa.me/'+C.whatsapp;
-  $('#nota').textContent=API?'O livro fica reservado no teu nome assim que tu envias.':'A reserva vale depois da confirmação no WhatsApp.';
+  $('#nota').textContent=API?'O item fica reservado no teu nome assim que tu envias.':'A reserva vale depois da confirmação no WhatsApp.';
 
-  var soma=function(){return cart.reduce(function(t,id){return t+L[id].preco},0)};
-  var qtd=function(n){return n+(n===1?' livro':' livros')};
+  var soma=function(){return cart.reduce(function(t,id){return t+(L[id].preco||0)},0)};
+  var total=function(){var s=soma(),f=cart.some(function(id){return L[id].preco==null});return f?(s?rs(s)+' + a combinar':'A combinar'):rs(s)};
+  var qtd=function(n){return n+(n===1?' item':' itens')};
   function pintar(){
     var livres=0;
     document.querySelectorAll('.livro').forEach(function(li){
@@ -190,19 +198,22 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
       if(selo){if(st)selo.textContent=b.textContent;else selo.remove()}
     });
     $('#conta').textContent=livres?(livres===1?'Resta 1 título. ':livres+' títulos, um exemplar de cada. '):'';
-    $('#resumo').textContent=cart.length?qtd(cart.length)+' · '+rs(soma()):'';
+    $('#resumo').textContent=cart.length?qtd(cart.length)+' · '+total():'';
     $('#barra').classList.toggle('on',cart.length>0); document.body.classList.toggle('tem',cart.length>0);
     $('#sel').innerHTML=cart.map(function(id){return '<li><span>'+esc(L[id].titulo)+'</span><span>'+rs(L[id].preco)+'</span><button type="button" data-tira="'+id+'" aria-label="Tirar '+esc(L[id].titulo)+'">tirar</button></li>'}).join('');
-    $('#tot').textContent=rs(soma()); gravar('estante',cart);
+    $('#tot').textContent=total(); gravar('estante',cart);
   }
   function aplicar(m){status=Object.assign({},m||{},fixo);cart=cart.filter(function(id){return !status[id]});pintar()}
   function atualizar(){if(!API)return;fetch(API+'?acao=status&t='+Date.now()).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)aplicar(j.status)}).catch(function(){})}
 
   var folha=$('#folha'), zoom=$('#zoom');
+  var zb,zn;
+  function verFoto(){var im=zoom.querySelector('img'),n=zb.fotos||1;im.src='img/'+zb.id+(zn>1?'-'+zn:'')+'-1000.webp';im.alt='Foto '+zn+' de '+n+': '+zb.titulo;$('#prox').hidden=n<2;$('#prox').textContent='Próxima foto ('+zn+'/'+n+')'}
   document.addEventListener('click',function(e){
-    var t=e.target, q=t.closest('.quero'), f=t.closest('.foto'), x=t.closest('[data-tira]');
+    var t=e.target, q=t.closest('.quero'), f=t.closest('button.foto'), x=t.closest('[data-tira]');
     if(q){var id=q.closest('.livro').dataset.id,i=cart.indexOf(id);if(i<0)cart.push(id);else cart.splice(i,1);pintar()}
-    else if(f){var b=L[f.closest('.livro').dataset.id],im=zoom.querySelector('img');im.src='img/'+b.id+'-1000.webp';im.alt='Capa de '+b.titulo;zoom.showModal()}
+    else if(f){zb=L[f.closest('.livro').dataset.id];zn=1;verFoto();zoom.showModal()}
+    else if(t.closest('#prox')){zn=zn%zb.fotos+1;verFoto()}
     else if(x){cart=cart.filter(function(k){return k!==x.dataset.tira});pintar();if(!cart.length)folha.close()}
     else if(t.closest('[data-fecha]')||t===folha||t===zoom)t.closest('dialog').close();
   });
@@ -212,8 +223,8 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
   $('#nome').value=ler('estante-nome')||'';
 
   function mensagem(d,cod){
-    return 'Oi! Quero reservar '+(d.itens.length===1?'este livro':'estes livros')+(cod?' (reserva *#'+cod+'*)':'')+':\n\n'+
-      d.itens.map(function(i){return '• '+i.titulo+' · '+rs(i.preco)}).join('\n')+'\n\nTotal: '+rs(d.total)+'\nNome: '+d.nome+'\nEntrega: '+d.entrega+(d.obs?'\nObs: '+d.obs:'');
+    return 'Oi! Quero reservar '+(d.itens.length===1?'este item':'estes itens')+(cod?' (reserva *#'+cod+'*)':'')+':\n\n'+
+      d.itens.map(function(i){return '• '+i.titulo+' · '+rs(i.preco)}).join('\n')+'\n\nTotal: '+d.total+'\nNome: '+d.nome+'\nEntrega: '+d.entrega+(d.obs?'\nObs: '+d.obs:'');
   }
   function concluir(d,cod){
     var u='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(mensagem(d,cod));
@@ -227,10 +238,10 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
   $('#form').addEventListener('submit',function(e){
     e.preventDefault(); if(indo)return;
     var er=$('#erro'), nome=$('#nome').value.trim(), en=ent(), cid=$('#cidade').value.trim();
-    var falta=!cart.length?'Escolhe pelo menos um livro.':!nome?'Falta o teu nome.':!en?'Escolhe como quer receber.':en.cidade&&!cid?'Falta a cidade, para calcular o frete.':'';
+    var falta=!cart.length?'Escolhe pelo menos um item.':!nome?'Falta o teu nome.':!en?'Escolhe como quer receber.':en.cidade&&!cid?'Falta a cidade, para calcular o frete.':'';
     er.textContent=falta; if(falta){if(!nome)$('#nome').focus();return}
     gravar('estante-nome',nome);
-    var d={nome:nome,entrega:en.nome+(en.cidade?', '+cid:''),obs:$('#obs').value.trim(),total:soma(),itens:cart.map(function(id){return{id:id,titulo:L[id].titulo,preco:L[id].preco}})};
+    var d={nome:nome,entrega:en.nome+(en.cidade?', '+cid:''),obs:$('#obs').value.trim(),total:total(),itens:cart.map(function(id){return{id:id,titulo:L[id].titulo,preco:L[id].preco}})};
     if(!API){concluir(d);return}
     indo=true;var bt=$('#envia');bt.disabled=true;bt.textContent='Reservando…';
     var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},12000);
@@ -240,7 +251,7 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
       if(j&&j.ok&&j.codigo)return concluir(d,j.codigo);
       if(j&&j.indisponiveis){
         var n=j.indisponiveis.filter(function(id){return L[id]}).map(function(id){return L[id].titulo});
-        aplicar(j.status);er.textContent='Alguém reservou antes: '+n.join(', ')+'. '+(cart.length?'Tirei da lista. Confere e envia de novo.':'Escolhe outro livro.');return}
+        aplicar(j.status);er.textContent='Alguém reservou antes: '+n.join(', ')+'. '+(cart.length?'Tirei da lista. Confere e envia de novo.':'Escolhe outro item.');return}
       concluir(d);
     }).catch(function(){fim();concluir(d)});
   });
