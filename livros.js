@@ -27,10 +27,10 @@ window.ESTANTE = {
 
   secoes: [
     { id: "bebidas", nome: "Cerveja e cozinha", livros: [
-      { id: "1001-cervejas", titulo: "1001 cervejas para beber antes de morrer", autor: "Adrian Tierney-Jones", preco: 50,
+      { id: "1001-cervejas", titulo: "1001 cervejas para beber antes de morrer", autor: "Adrian Tierney-Jones", preco: 70,
         descricao: "Guia ilustrado com cervejas do mundo todo, rótulo por rótulo.",
         estado: "Muito bom", detalhe: "Marcas leves de manuseio na capa." },
-      { id: "a-mesa-do-mestre-cervejeiro", titulo: "A mesa do mestre-cervejeiro", autor: "Garrett Oliver", preco: 50,
+      { id: "a-mesa-do-mestre-cervejeiro", titulo: "A mesa do mestre-cervejeiro", autor: "Garrett Oliver", preco: 70,
         descricao: "Estilos de cerveja e como combinar cada um com comida. Editora Senac.",
         estado: "Muito bom", detalhe: "Desgaste mínimo nos cantos." },
       { id: "larousse-da-cerveja", titulo: "Larousse da cerveja", autor: "Ronaldo Morado", preco: 40,
@@ -48,7 +48,7 @@ window.ESTANTE = {
       { id: "pequeno-livro-de-destilados", titulo: "Pequeno livro de destilados", autor: "Suzamara Santos", preco: 12,
         descricao: "Guia de bolso sobre destilados, para consulta rápida. Editora Verus.",
         estado: "Bom", detalhe: "Vinco na capa, junto à lombada." },
-      { id: "dona-benta", titulo: "Dona Benta: comer bem", autor: "Companhia Editora Nacional", preco: 28,
+      { id: "dona-benta", titulo: "Dona Benta: comer bem", autor: "Companhia Editora Nacional", preco: 50,
         descricao: "O clássico da cozinha brasileira. Edição especial completa, revista e ampliada.",
         estado: "Com marcas de uso", detalhe: "Manchas na capa e cantos gastos." },
       { id: "anonymus-gourmet", titulo: "Anonymus Gourmet: novas receitas", autor: "J. A. Pinheiro Machado", preco: 10,
@@ -79,7 +79,7 @@ window.ESTANTE = {
         estado: "Com marcas de uso", detalhe: "Vincos na capa e cantos gastos." }
     ]},
     { id: "imagem", nome: "Música e imagem", livros: [
-      { id: "o-uso-das-cores", titulo: "O uso das cores", autor: "Cris Peter", preco: 140,
+      { id: "o-uso-das-cores", titulo: "O uso das cores", autor: "Cris Peter", preco: 80,
         descricao: "Teoria e prática da cor por uma colorista de quadrinhos. Difícil de achar.",
         estado: "Como novo", detalhe: "Capa sem marcas visíveis." },
       { id: "tudo-sobre-fotografia", titulo: "Tudo sobre fotografia", autor: "Juliet Hacking", preco: 70,
